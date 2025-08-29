@@ -2,17 +2,19 @@
 const express = require('express')
 var morgan = require('morgan')
 const app = express()
+// import axios from 'axios'
+const baseUrl = '/api/persons'
+
+
 
 app.use(express.json())
+app.use(express.static('dist'))
 
-const requestLogger = (request, response, next) => {
-  console.log("Requestlogger")
-  console.log('Method:', request.method)
-  console.log('Path:  ', request.path)
-  console.log('Body:  ', request.body)
-  console.log('---')
-  next()
+const getAll = () => {
+  const request = axios.get(baseUrl)
+  return request.then(response => response.data)
 }
+
 
 // morgan.token('id', function getId (req) {
 //   return req.id
@@ -50,10 +52,12 @@ persons = [
       "id": "4",
       "name": "Mary Poppendieck", 
       "number": "39-23-6423122"
+    },
+    { "id": "5",
+      "name": "wawaweewa",
+      "number": "32-42-46324"
     }
 ];
-
-
 
 app.get('/api/persons', (request, response) => {
     response.json(persons)
@@ -112,7 +116,7 @@ app.post('/api/persons', (request, response) => {
 
 })
 
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {   
   console.log(`Server running on port ${PORT}`)
 })
